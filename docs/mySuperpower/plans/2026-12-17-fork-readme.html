@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fork README Implementation Plan</title>
+<style>
+  :root{
+    --paper:#f4efe1; --ink:#221f18; --maroon:#8a2b27; --meta-bg:#e9e1cd;
+    --label:#6d5f4e; --value:#2b2820; --amber:#a8762b;
+    --serif:Georgia,'Times New Roman',serif;
+    --mono:ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font-family:var(--serif);padding:3.5rem 2rem;}
+  .wrap{max-width:880px;margin:0 auto;}
+
+  /* ---- ONE MEASURE (do not narrow, do not widen past the wrap) ----
+     Full-width blocks (table, pre, callouts) fill the 880px wrap; body text sits
+     just under it, so the right edge varies by tens of pixels, not hundreds.
+     A code line wider than ~105 chars needs a wider wrap, and this measure moves
+     with it. ---- */
+  main p,main ul,main ol{max-width:84ch;}
+  main pre{max-width:100%;overflow-x:auto;}
+
+  /* ---- FIXED masthead (do not restyle) ---- */
+  .eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.35em;
+           font-size:.8rem;font-weight:700;color:var(--maroon);margin:0 0 1.1rem;}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.6rem,6vw,4rem);
+     line-height:1.04;letter-spacing:-.01em;margin:0 0 .9rem;}
+  .subtitle{font-family:var(--serif);font-style:italic;font-weight:700;
+            font-size:clamp(1.25rem,2.4vw,1.7rem);line-height:1.3;
+            margin:0 0 1.9rem;max-width:52ch;}
+  .meta-card{display:grid;grid-template-columns:max-content 1fr;column-gap:1.75rem;
+             row-gap:.55rem;align-items:baseline;background:var(--meta-bg);
+             border-radius:14px;border-left:6px solid var(--maroon);padding:1.4rem 1.85rem;}
+  .meta-card dt{font-family:var(--mono);color:var(--label);font-size:.95rem;font-weight:400;}
+  .meta-card dd{font-family:var(--mono);color:var(--value);font-size:.95rem;margin:0;word-break:break-word;}
+  .agentic-note{background:var(--meta-bg);border-radius:14px;padding:1.25rem 1.85rem;
+                margin-top:1rem;font-family:var(--mono);color:var(--value);
+                font-size:.92rem;line-height:1.6;}
+
+  /* ---- BODY: frontend-design adds styles here, using the vars above.
+     Suggested hooks: main h2/h3, section.task, .files, ol.steps, li.step, pre, code.
+     Step checkbox is VISUAL-ONLY: render it as a CSS ::before/::after pseudo-box
+     (preferred) or a disabled <input type=checkbox>; style it on-palette
+     (amber/maroon), NOT off-palette. ---- */
+  main h2{font-size:1.5rem;color:var(--maroon);margin:2.4rem 0 .7rem;}
+  main h3{font-size:1.2rem;margin:0 0 .6rem;}
+  main p,main li{line-height:1.6;font-size:1.03rem;}
+  main code{font-family:var(--mono);font-size:.88em;background:var(--meta-bg);padding:.05rem .3rem;border-radius:4px;}
+  main pre{background:var(--ink);color:var(--paper);padding:1rem 1.2rem;border-radius:10px;font-size:.88rem;line-height:1.5;}
+  main pre code{background:none;padding:0;color:inherit;}
+  section.task{border-left:4px solid var(--amber);padding:.4rem 0 .4rem 1.4rem;margin:2rem 0;}
+  ol.steps{list-style:none;padding-left:0;}
+  li.step{position:relative;padding-left:1.9rem;margin:.7rem 0;}
+  li.step::before{content:"";position:absolute;left:0;top:.35rem;width:.95rem;height:.95rem;border:2px solid var(--maroon);border-radius:3px;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Plan &middot; Implementation</p>
+      <h1>Fork README Implementation Plan</h1>
+      <p class="subtitle">Make the fork README the root README.md, keep it through upstream merges, and rewrite it around what the fork changes.</p>
+      <dl class="meta-card">
+        <dt>Date</dt><dd>2026-12-17</dd>
+        <dt>Branch</dt><dd>mysuperpower</dd>
+        <dt>Spec</dt><dd>docs/mySuperpower/specs/2026-12-17-fork-readme-design.html</dd>
+      </dl>
+      <p class="agentic-note">REQUIRED SUB-SKILL: execute task-by-task with TDD (red &rarr; green &rarr; commit) using subagent-driven-development (recommended) or executing-plans. Codex review of this plan + spec before implementation; per-task two-stage review. Steps are checkbox-styled; track progress with your task tools, not by editing this file.</p>
+      <p class="agentic-note">EXECUTOR: this plan is HTML. Use my-superpower:subagent-driven-development's <code>scripts/task-brief-html</code> by its absolute path everywhere your skill says <code>task-brief</code>; in executing-plans, run <code>task-brief-html PLAN_FILE N &amp;&amp; git rev-parse HEAD</code> instead of <code>task-start</code> (<code>task-done</code> is unchanged). Read the plan body from <code>task-brief-html --plan PLAN_FILE</code>, not from this file. Then read your skill's <code>references/mysuperpower-*.md</code>: <code>html-plans</code> (SDD) now; <code>notes</code> before Task 1; <code>execution</code> (executing-plans) before Task 1 or <code>dispatch</code> (SDD) before each implementer dispatch; <code>ablation</code> before the final review.</p>
+    </header>
+
+    <main>
+
+      <h2>Overview</h2>
+      <p><strong>Goal:</strong> the root <code>README.md</code> is the fork's README on both <code>mysuperpower</code> and <code>release</code>, links to upstream's README, and lists what the fork changes.</p>
+      <p><strong>Architecture:</strong> <code>branding/README.md</code> moves to the root, replacing upstream's. <code>.gitattributes</code> marks it <code>merge=ours</code> (the driver is already configured here). The build stops copying a README, so <code>dist/</code> gets the root one with the rest of the tree.</p>
+      <p><strong>Tech stack:</strong> Markdown, <code>.gitattributes</code>, PowerShell build script.</p>
+      <p><strong>Spec:</strong> <code>docs/mySuperpower/specs/2026-12-17-fork-readme-design.html</code></p>
+
+      <h2>Global constraints</h2>
+      <ul>
+        <li>Upstream README link: <code>https://github.com/obra/superpowers/blob/main/README.md</code>.</li>
+        <li>Every path, script and command named in the README must exist in the repo; open it before writing it.</li>
+        <li>Don't restate upstream's methodology or skill list; link instead.</li>
+      </ul>
+
+      <h2>Review focus</h2>
+      <ul>
+        <li>An upstream merge that touches README.md keeps the fork's copy: <code>git check-attr merge README.md</code> prints <code>ours</code>.</li>
+        <li>The built plugin still ships a README: <code>dist/README.md</code> exists and matches the root one.</li>
+        <li>No README.md leftovers in the build: <code>build-mysuperpower.ps1</code> no longer refers to <code>branding/README.md</code>.</li>
+      </ul>
+
+      <section class="task">
+        <h3>Task 1: Move the fork README to the root</h3>
+        <p><strong>Files:</strong> modify <code>README.md</code> (replaced by <code>branding/README.md</code>, which is deleted), <code>.gitattributes</code>, <code>scripts/build-mysuperpower.ps1</code> (step 3, the README copy line).</p>
+        <ol class="steps">
+          <li class="step">Check that it fails first: <code>git check-attr merge README.md</code>. Expected: <code>README.md: merge: unspecified</code>.</li>
+          <li class="step"><code>git mv -f branding/README.md README.md</code>; add <code>README.md merge=ours</code> beside the existing marketplace line in <code>.gitattributes</code>; delete the README <code>Copy-Item</code> line in the build and change the step-3 comment to CLAUDE only.</li>
+          <li class="step">Verify: <code>git check-attr merge README.md</code> prints <code>ours</code>; run the build, then <code>cmp README.md dist/README.md</code> prints nothing.</li>
+          <li class="step">Commit: <code>git commit -m "Make the fork README the root README.md"</code>.</li>
+        </ol>
+      </section>
+
+      <section class="task">
+        <h3>Task 2: Rewrite the README around the fork's changes</h3>
+        <p><strong>Files:</strong> modify <code>README.md</code>.</p>
+        <ol class="steps">
+          <li class="step">Intro: a fork of Superpowers by Jesse Vincent, with the upstream README link for everything unchanged.</li>
+          <li class="step"><strong>What's different</strong>, a line or two each, with the overlay or reference file it lives in: HTML design specs, plans and implementation notes (templates, offline, <code>docs/mySuperpower/</code>); live implementation notes; review gates (Codex review of specs and plans, browser preview, owner sign-off); the ablation check; HTML plans through <code>task-brief-html</code> and the EXECUTOR box; executor rules (open every file the plan names, watch every test fail first); <code>my-superpower</code> namespace; <code>&lt;upstream&gt;+fork.N</code> versions.</li>
+          <li class="step">Keep "How this fork is built", "Installing", "Publishing" and "Credit", updating anything the move made stale (README now at the root, not in <code>branding/</code>).</li>
+          <li class="step">Rewrite "Updating from upstream" to today's steps: <code>git fetch origin</code> and merge <code>origin/mysuperpower</code>; <code>git fetch upstream --tags</code>; <code>git merge upstream/main</code> (version conflicts resolve to upstream's); <code>scripts/bump-version.sh --sync X.Y.Z</code>; CHANGELOG entry; build (the anchor test); <code>tests/mysuperpower/test-dist-skill-size.sh</code>; commit.</li>
+          <li class="step">Verify: <code>grep -c "obra/superpowers/blob/main/README.md" README.md</code> is at least 1; every backticked path in the README exists (<code>grep -o '`[a-zA-Z_./-]*/[a-zA-Z_.-]*`' README.md</code>, then check each with <code>ls</code>); rebuild and <code>cmp README.md dist/README.md</code> prints nothing.</li>
+          <li class="step">Commit: <code>git commit -m "Rewrite the README around what mySuperpower changes"</code>.</li>
+        </ol>
+      </section>
+
+      <h2>Self-review</h2>
+      <p>Spec coverage: the root README, <code>merge=ours</code> and the removed build copy are Task 1; the upstream link, What's different and the rewritten update steps are Task 2. Ablation: no new helpers, scripts or config. The plan is shorter than the README it describes.</p>
+    </main>
+  </div>
+</body>
+</html>

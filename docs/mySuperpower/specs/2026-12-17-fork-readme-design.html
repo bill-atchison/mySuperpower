@@ -1,0 +1,116 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The mySuperpower README</title>
+<style>
+  :root{
+    --paper:#f4efe1; --ink:#221f18; --maroon:#8a2b27; --meta-bg:#e9e1cd;
+    --label:#6d5f4e; --value:#2b2820; --amber:#a8762b;
+    --serif:Georgia,'Times New Roman',serif;
+    --mono:ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font-family:var(--serif);padding:3.5rem 2rem;}
+  .wrap{max-width:880px;margin:0 auto;}
+
+  /* ---- ONE MEASURE (do not narrow, do not widen past the wrap) ----
+     Full-width blocks (table, pre, callouts) fill the 880px wrap; body text sits
+     just under it, so the right edge varies by tens of pixels, not hundreds.
+     A code line wider than ~105 chars needs a wider wrap, and this measure moves
+     with it. ---- */
+  main p,main ul,main ol{max-width:84ch;}
+  main pre{max-width:100%;overflow-x:auto;}
+
+  /* ---- FIXED masthead (do not restyle) ---- */
+  .eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.35em;
+           font-size:.8rem;font-weight:700;color:var(--maroon);margin:0 0 1.1rem;}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.6rem,6vw,4rem);
+     line-height:1.04;letter-spacing:-.01em;margin:0 0 .9rem;}
+  .subtitle{font-family:var(--serif);font-style:italic;font-weight:700;
+            font-size:clamp(1.25rem,2.4vw,1.7rem);line-height:1.3;
+            margin:0 0 1.9rem;max-width:46ch;}
+  .meta-card{display:grid;grid-template-columns:max-content 1fr;column-gap:1.75rem;
+             row-gap:.55rem;align-items:baseline;background:var(--meta-bg);
+             border-radius:14px;border-left:6px solid var(--maroon);padding:1.4rem 1.85rem;}
+  .meta-card dt{font-family:var(--mono);color:var(--label);font-size:.95rem;font-weight:400;}
+  .meta-card dd{font-family:var(--mono);color:var(--value);font-size:.95rem;margin:0;word-break:break-word;}
+  .status-pill{display:inline-block;border:1px solid var(--amber);color:var(--amber);
+               border-radius:999px;padding:.12rem .75rem;font-size:.82rem;letter-spacing:.08em;
+               text-transform:uppercase;line-height:1.45;background:transparent;}
+
+  /* ---- BODY: frontend-design adds styles here, using the vars above.
+     Style main h2/h3, p, ul/ol, table, pre/code, blockquote — stay on palette. ---- */
+  main h2{font-size:1.45rem;color:var(--maroon);margin:2.4rem 0 .7rem;border-bottom:1px solid var(--meta-bg);padding-bottom:.3rem;}
+  main p,main li{line-height:1.6;font-size:1.05rem;}
+  main code{font-family:var(--mono);font-size:.9em;background:var(--meta-bg);padding:.05rem .3rem;border-radius:4px;}
+  main table{width:100%;border-collapse:collapse;font-size:.98rem;}
+  main th,main td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--meta-bg);vertical-align:top;}
+  main th{font-family:var(--mono);font-size:.82rem;color:var(--label);text-transform:uppercase;letter-spacing:.08em;}
+  main tr.pick td{background:#efe6cf;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Spec &middot; Design</p>
+      <h1>The mySuperpower README</h1>
+      <p class="subtitle">One fork README at the repo root: link to upstream for the basics, explain what this fork changes.</p>
+      <dl class="meta-card">
+        <dt>Date</dt><dd>2026-12-17</dd>
+        <dt>Branch</dt><dd>mysuperpower</dd>
+        <dt>Status</dt><dd><span class="status-pill">Design &mdash; Awaiting Plan + Impl</span></dd>
+        <dt>Source</dt><dd>Owner request: redo the README for the mysuperpower branch</dd>
+      </dl>
+    </header>
+
+    <main>
+
+      <h2>Intent &amp; why</h2>
+      <p>On GitHub the <code>mysuperpower</code> branch shows upstream's README, so nobody landing on it learns it is a fork or what it changes. The fork's own README (<code>branding/README.md</code>) only ships inside the built plugin on <code>release</code>. One README should explain the fork wherever it shows, and send readers to upstream's README for what Superpowers itself is.</p>
+
+      <h2>Goals / non-goals / anti-goals</h2>
+      <ul>
+        <li><strong>Goal:</strong> the root <code>README.md</code> is the fork's README, on both the <code>mysuperpower</code> and <code>release</code> branches.</li>
+        <li><strong>Goal:</strong> link to <a href="https://github.com/obra/superpowers/blob/main/README.md">upstream's README</a> near the top for the methodology, skill list and upstream install.</li>
+        <li><strong>Goal:</strong> a "What's different" section listing each change the fork makes.</li>
+        <li><strong>Non-goal:</strong> re-explaining Superpowers or copying upstream's skill descriptions.</li>
+        <li><strong>Anti-goal:</strong> upstream syncs that need a hand-merge of the README each time.</li>
+      </ul>
+
+      <h2>Constraints</h2>
+      <ul>
+        <li>Upstream edited <code>README.md</code> 21 times since June, so the fork's copy must win merges without a hand-merge.</li>
+        <li>The build copies <code>branding/README.md</code> into <code>dist/</code> (<code>build-mysuperpower.ps1</code>, step 3); that copy goes away.</li>
+        <li><code>merge.ours.driver</code> is already set on this machine, and <code>.gitattributes</code> already uses <code>merge=ours</code> for the marketplace file.</li>
+      </ul>
+
+      <h2>Approaches</h2>
+      <table>
+        <tr><th>Option</th><th>Trade-off</th></tr>
+        <tr class="pick"><td><strong>Fork README at the root</strong> (picked), plus <code>README.md merge=ours</code>, with <code>branding/README.md</code> deleted</td><td>One copy, the same on both branches. The fork's source differs from upstream in one more file; the merge rule handles syncs.</td></tr>
+        <tr><td>Rewrite only <code>branding/README.md</code></td><td>Source stays identical to upstream, but the <code>mysuperpower</code> branch keeps showing upstream's README.</td></tr>
+      </table>
+
+      <h2>Decided how</h2>
+      <ul>
+        <li>Move <code>branding/README.md</code> to <code>README.md</code> (replacing upstream's), and add <code>README.md merge=ours</code> to <code>.gitattributes</code>.</li>
+        <li>Remove the README copy from the build; <code>dist/</code> then gets the root README like any other file.</li>
+        <li>Sections, in order:
+          <ol>
+            <li>Intro: a fork of Superpowers, with a link to upstream's README for everything the fork leaves unchanged.</li>
+            <li><strong>What's different:</strong> HTML documents (design specs, plans, implementation notes) written offline from templates; live implementation notes kept during execution; review gates (Codex review of specs and plans, browser preview, owner sign-off); the ablation check on plans; HTML plans run through <code>task-brief-html</code> and the plan's EXECUTOR box; executor rules (open every file the plan names, watch every test fail first); the <code>my-superpower</code> namespace and <code>docs/mySuperpower/</code> paths; <code>&lt;upstream&gt;+fork.N</code> versions.</li>
+            <li>How it's built: the source stays upstream's, overlays apply at build time, and <code>dist/</code> is generated.</li>
+            <li>Installing (Claude Code, Codex), kept from the current fork README.</li>
+            <li>Updating from upstream, rewritten to match the workflow actually used today (<code>merge upstream/main</code>, <code>bump-version.sh --sync</code>, build as the anchor test, size guard).</li>
+            <li>Publishing, then Credit.</li>
+          </ol></li>
+      </ul>
+
+      <h2>Left to the builder</h2>
+      <p>Wording, and how much detail each "What's different" item gets (a line or two each, with a pointer to the overlay or reference file). Check every path and command against the repo before writing it.</p>
+    </main>
+  </div>
+</body>
+</html>
