@@ -1,13 +1,5 @@
 {
   "skill": "subagent-driven-development",
-  "replaces": [
-    {
-      "find": "Read the plan once, note its context and Global Constraints, and create a\ntodo per task.",
-      "replace": "Read the plan once, note its context and Global Constraints, and create a\ntodo per task. **`.html` plan: read `references/mysuperpower-html-plans.md` first.**",
-      "required": true
-    }
-  ],
-  "append": "additions.md",
   "files": [
     {
       "from": "scripts/task-brief-html",

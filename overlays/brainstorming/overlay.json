@@ -4,5 +4,8 @@
     { "find": "# Brainstorming\n", "replace": "# Brainstorming Ideas Into HTML Designs\n", "required": false },
     { "find": "-design.md", "replace": "-design.html", "required": true }
   ],
-  "append": "additions.md"
+  "append": "additions.md",
+  "files": [
+    { "from": "references/mysuperpower-html-design.md", "to": "references/mysuperpower-html-design.md" }
+  ]
 }

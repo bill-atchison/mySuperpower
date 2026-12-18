@@ -21,7 +21,7 @@
     {{DATE}}     -> today (YYYY-MM-DD)
     {{BRANCH}}   -> target branch name, or "TBD"
     {{SPEC}}     -> path to the source spec html (docs/mySuperpower/specs/…)
-  Eyebrow is FIXED: "Plan · Implementation". The agentic-note box text is fixed.
+  Eyebrow is FIXED: "Plan · Implementation". Both agentic-note boxes' text is fixed; the EXECUTOR box is the only place executing-plans/SDD learn of the fork's HTML-plan rules (their SKILL.md has no room).
 
   BODY (frontend-design styles, using the vars):
     - Overview section carrying Goal / Architecture / Tech Stack.
@@ -91,6 +91,7 @@
         <dt>Spec</dt><dd>{{SPEC}}</dd>
       </dl>
       <p class="agentic-note">REQUIRED SUB-SKILL: execute task-by-task with TDD (red &rarr; green &rarr; commit) using subagent-driven-development (recommended) or executing-plans. Codex review of this plan + spec before implementation; per-task two-stage review. Steps are checkbox-styled; track progress with your task tools, not by editing this file.</p>
+      <p class="agentic-note">EXECUTOR: this plan is HTML. Use my-superpower:subagent-driven-development's <code>scripts/task-brief-html</code> by its absolute path everywhere your skill says <code>task-brief</code>; in executing-plans, run <code>task-brief-html PLAN_FILE N &amp;&amp; git rev-parse HEAD</code> instead of <code>task-start</code> (<code>task-done</code> is unchanged). Read the plan body from <code>task-brief-html --plan PLAN_FILE</code>, not from this file. Then read your skill's <code>references/mysuperpower-*.md</code>: <code>html-plans</code> (SDD) now; <code>notes</code> before Task 1; <code>execution</code> (executing-plans) before Task 1 or <code>dispatch</code> (SDD) before each implementer dispatch; <code>ablation</code> before the final review.</p>
     </header>
 
     <main>

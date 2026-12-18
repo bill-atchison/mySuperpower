@@ -16,7 +16,7 @@ bash scripts/task-brief-html PLAN_FILE TASK_NUMBER   # -> <workspace>/task-N-bri
 bash scripts/task-brief-html --plan PLAN_FILE        # -> <workspace>/plan-body.md
 ```
 
-**At setup, do not open the `.html` plan directly.** Run
+**At setup, do not work from the raw `.html` plan** (its EXECUTOR note is what sent you here). Run
 `bash scripts/task-brief-html --plan PLAN_FILE` by its absolute path and read the file it writes. That is
 the whole plan body - Overview, Global Constraints, and every task in full, with
 the stylesheet and presentational markup removed. It is not a summary: the
