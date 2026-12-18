@@ -1,3 +1,6 @@
+# Default for everything not listed below, including extensionless scripts
+* text=auto eol=lf
+
 # Ensure shell scripts always have LF line endings
 *.sh text eol=lf
 hooks/session-start text eol=lf
@@ -20,6 +23,9 @@ hooks/session-start text eol=lf
 # mySuperpower: the root marketplace catalog is our owned identity (source -> ./dist).
 # Never take upstream's version on merge; the build/regenerate folds in any upstream changes.
 .claude-plugin/marketplace.json merge=ours
+
+# mySuperpower: the root README is the fork's own; upstream's is linked from it.
+README.md merge=ours
 
 # mySuperpower: the SDD skill scripts are extensionless, so *.sh does not
 # reach them. They ship with a #!/usr/bin/env bash shebang; a CR would make

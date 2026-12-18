@@ -8,6 +8,15 @@ resetting to `fork.1` on each upstream merge. Manage it with `scripts/bump-versi
 (`--fork-bump`, `--sync <base>`). Both Claude Code and Codex detect updates by comparing
 the version **string**, so every release bumps it.
 
+## 7.1.0+fork.1 — 2026-12-17
+
+Merged upstream superpowers v7.1.0 (fewer brainstorming questions, quicker small fixes, safer worktree cleanup).
+
+- **executing-plans and SDD carry no fork text in SKILL.md.** Upstream grew them to 19,928 B and 19,980 B, leaving no room under the 20,000 B limit for even a pointer. Their overlays now only ship `references/mysuperpower-*.md` and `task-brief-html`; the HTML plan template's new EXECUTOR box tells the executor to use `task-brief-html` and when to read each reference. Plans written before this release don't have the box.
+- **Brainstorming overlay:** the format rules and the one-measure layout moved to `references/mysuperpower-html-design.md` (built SKILL.md was 21,043 B). The prose now follows v7.1.0: a one-file build or a change shown whole writes no document, and approving the design stated in the first message counts as the sign-off.
+- **requesting-code-review overlay removed:** upstream deleted the Example block it rewrote.
+- **executing-plans:** the `task-start` anchor follows upstream's new `bash ` prefix.
+
 ## 7.0.2+fork.1 — 2026-11-03
 
 Merged upstream superpowers v7.0.2 (brainstorming question tuning, bootstrap fixes on six harnesses, SDD and executing-plans helpers that act on the current repository and take `-C DIR`).
