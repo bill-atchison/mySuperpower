@@ -6,7 +6,7 @@
 # here at build time.
 #
 # Steps: clean dist/ -> copy pristine plugin tree (excluding source-only dirs)
-#   -> overlay README/CLAUDE -> apply per-skill HTML overlays (fail-loud anchors)
+#   -> overlay CLAUDE -> apply per-skill HTML overlays (fail-loud anchors)
 #   -> namespace + docs rebrand cascade -> apply manifest identity overrides
 #   -> verify. Idempotent: safe to re-run.
 
@@ -167,8 +167,7 @@ Get-ChildItem -Force -Path $root |
   } |
   ForEach-Object { Copy-Item -Recurse -Force -Path $_.FullName -Destination (Join-Path $dist $_.Name) }
 
-# --- 3. Overlay branded README / CLAUDE ---
-Copy-Item -Force (Join-Path $root 'branding/README.md') (Join-Path $dist 'README.md')
+# --- 3. Overlay branded CLAUDE (the root README is already the fork's) ---
 Copy-Item -Force (Join-Path $root 'branding/CLAUDE.md')  (Join-Path $dist 'CLAUDE.md')
 
 # A plugin source dir should not carry a marketplace catalog; that lives at the repo root.
